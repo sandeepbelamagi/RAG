@@ -21,9 +21,10 @@ Phase 1 started:
 
 See [docs/phase1_overview.md](docs/phase1_overview.md) for the ingestion flow and simplifications.
 
-Configured storage locations:
-- PDFs/EPUBs: `/Users/macbook/Documents/GenAI/Projects/Data/pdf_data`
-- ChromaDB: `/Users/macbook/Documents/GenAI/Projects/Data/DBs/chroma`
+Default storage locations:
+- Docker Compose: persistent `rag_books` and `rag_chroma` named volumes, mounted at `/data/books` and `/data/chroma`.
+- Local Python: `data/books` and `data/chroma` (relative to the repository root).
+- Existing host directories remain supported; see the [storage setup in the runbook](docs/runbook.md#storage-and-existing-data).
 
 Phase 2 started:
 - fixed-size chunking with overlap
