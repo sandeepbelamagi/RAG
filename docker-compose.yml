@@ -19,6 +19,10 @@ services:
     container_name: rag-app
     env_file:
       - .env
+    environment:
+      # Keep legacy absolute container paths when an existing .env defines them.
+      UPLOAD_DIR: ${UPLOAD_DIR:-/data/books}
+      CHROMA_PERSIST_DIR: ${CHROMA_PERSIST_DIR:-/data/chroma}
     depends_on:
       ollama:
         condition: service_healthy
@@ -26,8 +30,8 @@ services:
       - "8000:8000"
     volumes:
       - .:/app
-      - /Users/macbook/Documents/GenAI/Projects/Data/pdf_data:/Users/macbook/Documents/GenAI/Projects/Data/pdf_data
-      - /Users/macbook/Documents/GenAI/Projects/Data/DBs/chroma:/Users/macbook/Documents/GenAI/Projects/Data/DBs/chroma
+      - "${RAG_BOOKS_STORAGE:-${UPLOAD_DIR:-rag_books}}:${UPLOAD_DIR:-/data/books}"
+      - "${RAG_CHROMA_STORAGE:-${CHROMA_PERSIST_DIR:-rag_chroma}}:${CHROMA_PERSIST_DIR:-/data/chroma}"
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
@@ -53,3 +57,5 @@ services:
 
 volumes:
   ollama_data:
+  rag_books:
+  rag_chroma:
